@@ -12,6 +12,11 @@ public class SlidingWindowLimiter {
         this.window = window;
     }
 
+    boolean tryAcquire() {
+        long now =  System.nanoTime() / 1_000_000;
+        return tryAcquire(now);
+    }
+
     boolean tryAcquire(long now) {
         while(!times.isEmpty() && now - times.peekFirst() >= this.window) {
             times.pollFirst();
@@ -23,17 +28,5 @@ public class SlidingWindowLimiter {
 
         times.addLast(now);
         return true;
-    }
-
-    public static void main(String[] args) {
-        SlidingWindowLimiter limiter = new SlidingWindowLimiter(2, 10);
-
-        System.out.println("1s  → " + limiter.tryAcquire(1));
-        System.out.println("4s  → " + limiter.tryAcquire(4));
-        System.out.println("6s  → " + limiter.tryAcquire(6));
-        System.out.println("8s  → " + limiter.tryAcquire(8));
-        System.out.println("11s  → " + limiter.tryAcquire(11));
-        System.out.println("14s  → " + limiter.tryAcquire(14));
-        System.out.println("25s  → " + limiter.tryAcquire(25));
     }
 }
