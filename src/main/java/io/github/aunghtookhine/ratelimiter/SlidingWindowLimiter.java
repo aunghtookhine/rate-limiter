@@ -12,7 +12,7 @@ public class SlidingWindowLimiter {
         this.window = window;
     }
 
-    boolean tryAcquire() {
+    synchronized boolean tryAcquire() {
         long now =  System.nanoTime() / 1_000_000;
         return tryAcquire(now);
     }
